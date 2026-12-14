@@ -13,8 +13,6 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Create transporter — uses Gmail SMTP with App Password
-    // Set GMAIL_USER and GMAIL_APP_PASSWORD in your .env.local file
     const transporter = nodemailer.createTransport({
       service: "gmail",
       auth: {
@@ -23,7 +21,6 @@ export async function POST(req: NextRequest) {
       },
     });
 
-    // Email to Wahad (notification)
     await transporter.sendMail({
       from: `"Portfolio Contact" <${process.env.GMAIL_USER}>`,
       to: "ahmed.wahad49@gmail.com",
@@ -66,7 +63,6 @@ export async function POST(req: NextRequest) {
       `,
     });
 
-    // Auto-reply to sender
     await transporter.sendMail({
       from: `"Wahad Ahmed" <${process.env.GMAIL_USER}>`,
       to: email,

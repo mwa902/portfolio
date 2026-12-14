@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Briefcase, CalendarDays, GraduationCap, MapPin } from "lucide-react";
+import { Briefcase, CalendarDays, ExternalLink, GraduationCap, MapPin } from "lucide-react";
 import { experiences } from "@/lib/data";
 
 function useReveal(delay = 0) {
@@ -87,7 +87,19 @@ function ExperienceItem({
           <div>
             <span className="experience-type">{experience.type}</span>
             <h3 className="experience-role">{experience.role}</h3>
-            <p className="experience-org">{experience.organization}</p>
+            {"website" in experience && experience.website ? (
+              <a
+                className="experience-org experience-org-link"
+                href={experience.website}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {experience.organization}
+                <ExternalLink size={13} />
+              </a>
+            ) : (
+              <p className="experience-org">{experience.organization}</p>
+            )}
           </div>
 
           <div className="experience-meta">

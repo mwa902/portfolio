@@ -44,24 +44,19 @@ export default function ProjectsPage() {
   return (
     <>
       <section
-        className="bg-hero"
-        style={{ minHeight: "100vh", paddingTop: "120px", paddingBottom: "80px", position: "relative" }}
+        className="bg-hero projects-page"
       >
         {/* Top gradient bar */}
-        <div style={{
-          position: "absolute", top: 0, left: 0, right: 0, height: 3,
-          background: "linear-gradient(90deg, var(--clr-cyan), var(--clr-purple), var(--clr-pink))",
-        }} />
+        <div className="projects-accent-bar" />
 
         <div className="container">
           {/* Page header */}
           <div
             ref={headerRef}
-            className="reveal text-center"
-            style={{ marginBottom: "3.5rem" }}
+            className="reveal text-center projects-page-heading"
           >
             <span className="section-tag section-tag--cyan">MY WORK</span>
-            <h1 className="section-title gradient-text" style={{ marginBottom: "1rem" }}>
+            <h1 className="section-title gradient-text projects-page-title">
               All Projects
             </h1>
             <p className="section-subtitle">
@@ -72,41 +67,31 @@ export default function ProjectsPage() {
 
           {/* Controls */}
           <div
+            className="projects-controls"
             style={{
-              display: "flex",
-              flexWrap: "wrap",
-              gap: "1rem",
-              alignItems: "center",
-              justifyContent: "space-between",
-              marginBottom: "1.5rem",
               opacity: visible ? 1 : 0,
               transform: visible ? "translateY(0)" : "translateY(16px)",
               transition: "opacity 0.6s ease 0.2s, transform 0.6s ease 0.2s",
             }}
           >
             {/* Search */}
-            <div style={{ position: "relative", flex: "1 1 220px", maxWidth: 320 }}>
+            <div className="projects-search">
               <Search
                 size={15}
-                style={{
-                  position: "absolute", left: 12, top: "50%",
-                  transform: "translateY(-50%)", color: "var(--clr-muted)",
-                  pointerEvents: "none",
-                }}
+                className="projects-search-icon"
               />
               <input
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search projects or tech…"
-                className="form-input"
-                style={{ paddingLeft: "2.25rem" }}
+                className="form-input projects-search-input"
               />
             </div>
 
             {/* Category filter */}
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem", alignItems: "center" }}>
-              <SlidersHorizontal size={14} style={{ color: "var(--clr-muted)" }} />
+            <div className="projects-filter-row">
+              <SlidersHorizontal size={14} className="projects-filter-icon" />
               {CATS.map((c) => (
                 <button
                   key={c}
@@ -120,28 +105,25 @@ export default function ProjectsPage() {
           </div>
 
           {/* Count */}
-          <p style={{ color: "var(--clr-muted)", fontSize: "var(--text-sm)", marginBottom: "1.75rem" }}>
+          <p className="projects-count">
             Showing{" "}
-            <span style={{ color: "var(--clr-cyan)", fontWeight: 700 }}>{filtered.length}</span>
+            <span className="projects-count-number">{filtered.length}</span>
             {" "}project{filtered.length !== 1 ? "s" : ""}
           </p>
 
           {/* Grid */}
-          <div ref={gridRef} className="projects-grid" style={{ marginBottom: "5rem" }}>
+          <div ref={gridRef} className="projects-grid projects-page-grid">
             {filtered.length > 0 ? (
               filtered.map((p, i) => (
                 <ProjectCard key={p.id} project={p} index={i} visible={visible} />
               ))
             ) : (
-              <div style={{
-                gridColumn: "1 / -1", textAlign: "center",
-                padding: "5rem 0", color: "var(--clr-muted)",
-              }}>
-                <div style={{ fontSize: "2.5rem", marginBottom: "1rem" }}>🔍</div>
-                <p style={{ fontSize: "var(--text-lg)", fontWeight: 600, marginBottom: "0.5rem" }}>
+              <div className="projects-empty">
+                <div className="projects-empty-icon">🔍</div>
+                <p className="projects-empty-title">
                   No results for &ldquo;{query}&rdquo;
                 </p>
-                <p style={{ fontSize: "var(--text-sm)" }}>
+                <p className="projects-empty-copy">
                   Try a different keyword or category.
                 </p>
               </div>
@@ -149,18 +131,12 @@ export default function ProjectsPage() {
           </div>
 
           {/* Bottom CTA banner */}
-          <div style={{
-            textAlign: "center",
-            padding: "3.5rem 2rem",
-            borderRadius: "var(--r-xl)",
-            background: "linear-gradient(135deg, rgba(0,229,255,0.06), rgba(124,58,237,0.06))",
-            border: "1px solid rgba(0,229,255,0.14)",
-          }}>
-            <h3 style={{ fontSize: "clamp(1.4rem, 3vw, 2rem)", fontWeight: 800, marginBottom: "0.75rem" }}>
+          <div className="projects-cta">
+            <h3 className="projects-cta-title">
               Want to collaborate on a{" "}
               <span className="gradient-text">project</span>?
             </h3>
-            <p style={{ color: "var(--clr-muted)", marginBottom: "1.75rem", fontSize: "var(--text-base)", lineHeight: 1.7 }}>
+            <p className="projects-cta-copy">
               I&apos;m always open to discussing new opportunities and interesting ideas.
             </p>
             <a href="/#contact" className="btn btn-primary btn-lg">

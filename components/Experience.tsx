@@ -38,7 +38,7 @@ export default function Experience() {
     <section id="experience" className="section bg-experience">
       <div className="section-sep" />
       <div className="container">
-        <div ref={headingRef} className="text-center" style={{ marginBottom: "3.5rem" }}>
+        <div ref={headingRef} className="text-center section-heading">
           <span className="eyebrow eyebrow--cyan">My Journey</span>
           <h2 className="section-title gradient-text">Experience &amp; Education</h2>
           <p className="section-subtitle">

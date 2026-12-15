@@ -48,7 +48,7 @@ export default function Contact() {
       <div className="section-sep" />
       <div className="container">
 
-        <div className="text-center" style={{ marginBottom:"3.5rem" }}>
+        <div className="text-center section-heading">
           <span className="eyebrow eyebrow--cyan">Let&apos;s Talk</span>
           <h2 className="section-title gradient-text">Get In Touch</h2>
           <p className="section-subtitle">Have a project in mind? My inbox is always open.</p>
@@ -57,14 +57,14 @@ export default function Contact() {
         <div className="contact-grid">
           {/* Left */}
           <div ref={lRef}>
-            <h3 style={{ fontSize:"var(--tx-2xl)", fontWeight:800, marginBottom:"1rem", lineHeight:1.3 }}>
+            <h3 className="contact-heading">
               Let&apos;s build something <span className="gradient-text">amazing</span> together
             </h3>
-            <p style={{ color:"var(--clr-muted)", lineHeight:1.8, marginBottom:"1.75rem", fontSize:"var(--tx-sm)" }}>
+            <p className="contact-copy">
               Available for freelance projects and full-time roles. Whether you have a question, an idea, or just want to say hi — feel free to reach out.
             </p>
 
-            <div style={{ marginBottom:"1.5rem" }}>
+            <div className="contact-info-list">
               {[
                 { Icon:Mail,   label:"Email",    value:personal.email,    href:`mailto:${personal.email}` },
                 { Icon:Phone,  label:"Phone",    value:personal.phone,    href:`tel:${personal.phone}`    },
@@ -80,8 +80,8 @@ export default function Contact() {
               ))}
             </div>
 
-            <p style={{ color:"var(--clr-muted)", fontSize:"var(--tx-xs)", letterSpacing:"0.1em", textTransform:"uppercase", marginBottom:"0.75rem" }}>Follow me</p>
-            <div style={{ display:"flex", gap:"0.5rem", flexWrap:"wrap" }}>
+            <p className="contact-social-label">Follow me</p>
+            <div className="contact-socials">
               {SOCIALS.map(({ Icon, label, href, hc }) => (
                 <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="social-btn"
                   onMouseEnter={e => { const el = e.currentTarget as HTMLElement; el.style.color=hc; el.style.borderColor=hc+"55"; el.style.background=hc+"18"; el.style.transform="translateY(-3px)"; }}
@@ -94,8 +94,8 @@ export default function Contact() {
 
           {/* Right — form */}
           <div ref={rRef}>
-            <form onSubmit={onSubmit} className="card" style={{ padding:"2rem" }}>
-              <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:"0.875rem", marginBottom:"0.875rem" }}>
+            <form onSubmit={onSubmit} className="card contact-form">
+              <div className="contact-form-row">
                 <div>
                   <label className="form-label">Your Name</label>
                   <input className="form-input" name="name" value={form.name} onChange={onChange} placeholder="Wahad Ahmed" required />
@@ -105,23 +105,22 @@ export default function Contact() {
                   <input className="form-input" name="email" type="email" value={form.email} onChange={onChange} placeholder="ahmed.wahad49@gmail.com" required />
                 </div>
               </div>
-              <div style={{ marginBottom:"0.875rem" }}>
+              <div className="contact-form-field">
                 <label className="form-label">Subject</label>
                 <input className="form-input" name="subject" value={form.subject} onChange={onChange} placeholder="Project Collaboration" required />
               </div>
-              <div style={{ marginBottom:"1.4rem" }}>
+              <div className="contact-form-message">
                 <label className="form-label">Message</label>
-                <textarea className="form-input" name="message" value={form.message} onChange={onChange} placeholder="Tell me about your project or idea…" required rows={5} style={{ resize:"vertical", minHeight:110 }} />
+                <textarea className="form-input contact-textarea" name="message" value={form.message} onChange={onChange} placeholder="Tell me about your project or idea…" required rows={5} />
               </div>
-              <button type="submit" disabled={status==="sending"||status==="success"} className="btn btn-primary"
-                style={{ width:"100%", justifyContent:"center", padding:"0.8rem", fontSize:"var(--tx-base)" }}>
+              <button type="submit" disabled={status==="sending"||status==="success"} className="btn btn-primary contact-submit">
                 {status==="sending" ? <><div className="spinner" /> Sending…</>
                 : status==="success" ? <><CheckCircle size={16} /> Sent Successfully!</>
                 : status==="error"   ? <><AlertCircle size={16} /> Failed — Try Again</>
                 : <><Send size={16} /> Send Message</>}
               </button>
               {status==="success" && <div className="alert-success">🎉 Thanks! I&apos;ll reply within 24 hours.</div>}
-              {status==="error"   && <div className="alert-error">Something went wrong. Email me at <a href="mailto:ahmed.wahad49@gmail.com" style={{ color:"inherit", textDecoration:"underline" }}>ahmed.wahad49@gmail.com</a></div>}
+              {status==="error"   && <div className="alert-error">Something went wrong. Email me at <a href="mailto:ahmed.wahad49@gmail.com" className="contact-error-link">ahmed.wahad49@gmail.com</a></div>}
             </form>
           </div>
         </div>

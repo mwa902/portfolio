@@ -39,7 +39,7 @@ function Particles() {
     tick();
     return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", resize); };
   }, []);
-  return <canvas ref={ref} aria-hidden style={{ position:"fixed", inset:0, width:"100%", height:"100%", pointerEvents:"none", zIndex:0 }} />;
+  return <canvas ref={ref} aria-hidden className="hero-particles" />;
 }
 
 /* ── Orbit icon ─────────────────────────────────────── */
@@ -63,10 +63,10 @@ function OrbitIcon({ icon, label, size, radius, speed, delay }: {
 /* ── Dev character ──────────────────────────────────── */
 function DevChar() {
   return (
-    <div className="anim-float" style={{ position:"relative" }}>
+    <div className="anim-float dev-character">
       <div className="char-glow" />
       <svg viewBox="0 0 200 270" fill="none" xmlns="http://www.w3.org/2000/svg"
-        style={{ width:"100%", maxWidth:210, display:"block", margin:"0 auto" }}>
+        className="dev-character-svg">
         <rect x="54" y="118" width="92" height="92" rx="22" fill="#141430" />
         <rect x="54" y="118" width="92" height="92" rx="22" fill="url(#bG)" opacity="0.9" />
         <path d="M54 140 Q48 112 70 108 Q100 98 130 108 Q152 112 146 140 Z" fill="#0e0e28" />
@@ -135,30 +135,30 @@ function TypingText() {
     }, del ? 36 : 72);
     return () => clearTimeout(t);
   }, [text, del, idx]);
-  return <span style={{ color:"var(--clr-cyan)", fontWeight:700 }}>{text}<span className="cursor" /></span>;
+  return <span className="typing-text">{text}<span className="cursor" /></span>;
 }
 
 /* ── Hero ───────────────────────────────────────────── */
 export default function Hero() {
   return (
-    <section className="hero-section bg-hero" style={{ overflow:"hidden" }}>
+    <section className="hero-section bg-hero hero-overflow">
       <Particles />
 
       {/* Background blobs */}
-      <div aria-hidden style={{ position:"absolute", inset:0, zIndex:0, overflow:"hidden", pointerEvents:"none" }}>
-        <div style={{ position:"absolute", top:"-15%", left:"-8%", width:"52%", height:"68%", borderRadius:"50%", background:"radial-gradient(ellipse, rgba(124,58,237,0.20) 0%, transparent 70%)", filter:"blur(70px)" }} />
-        <div style={{ position:"absolute", bottom:"-12%", right:"-4%", width:"48%", height:"62%", borderRadius:"50%", background:"radial-gradient(ellipse, rgba(0,229,255,0.14) 0%, transparent 70%)", filter:"blur(65px)" }} />
-        <div style={{ position:"absolute", top:"28%", left:"38%", width:"28%", height:"36%", borderRadius:"50%", background:"radial-gradient(ellipse, rgba(236,72,153,0.08) 0%, transparent 70%)", filter:"blur(48px)" }} />
+      <div aria-hidden className="hero-background">
+        <div className="hero-blur hero-blur-purple" />
+        <div className="hero-blur hero-blur-cyan" />
+        <div className="hero-blur hero-blur-pink" />
       </div>
 
       {/* Top accent bar */}
-      <div aria-hidden style={{ position:"absolute", top:0, left:0, right:0, height:2, zIndex:2, background:"linear-gradient(90deg, transparent 0%, var(--clr-cyan) 35%, var(--clr-purple) 65%, transparent 100%)", opacity:0.55 }} />
+      <div aria-hidden className="hero-accent-bar" />
 
-      <div className="container" style={{ position:"relative", zIndex:1 }}>
+      <div className="container hero-container">
         <div className="hero-grid">
 
           {/* ── LEFT ── */}
-          <div className="anim-fadeup" style={{ display:"flex", flexDirection:"column", justifyContent:"center" }}>
+          <div className="anim-fadeup hero-left">
 
             <div className="hero-badge">
               <span className="dot-pulse" />
@@ -178,14 +178,14 @@ export default function Hero() {
 
             <p className="hero-desc">
               Building fast, scalable, production-ready web apps with React, Next.js &amp; Node.js.
-              Currently at <span className="text-cyan" style={{ fontWeight:600 }}>University of Lahore (UOL)</span>.
+              Currently at <span className="text-cyan hero-university">University of Lahore (UOL)</span>.
             </p>
 
             {/* Buttons flanked by gradient lines */}
             <div className="hero-cta-wrap">
               <div className="hero-cta-line" />
               <div className="hero-cta-btns">
-                <Link href="/projects" className="btn btn-primary btn-lg" style={{ boxShadow:"0 0 28px rgba(0,229,255,0.22), 0 0 55px rgba(124,58,237,0.14)" }}>
+                <Link href="/projects" className="btn btn-primary btn-lg hero-primary-cta">
                   View Projects <ArrowRight size={17} />
                 </Link>
                 <a href="/resume.pdf" download="Wahad-Ahmed-Resume.pdf" className="btn btn-outline btn-lg">
@@ -225,7 +225,7 @@ export default function Hero() {
           </div>
 
           {/* ── RIGHT: orbit ── */}
-          <div className="anim-fadeup" style={{ animationDelay:"0.16s", display:"flex", justifyContent:"center", alignItems:"center" }}>
+          <div className="anim-fadeup hero-right">
             <div className="orbit-stage">
               {/* Rings */}
               {([
@@ -240,11 +240,11 @@ export default function Hero() {
                 }} />
               ))}
 
-              <div className="orbit-glow" style={{ width:"50%", height:"50%" }} />
+              <div className="orbit-glow hero-orbit-glow" />
 
               {orbitItems.map(item => <OrbitIcon key={item.label} {...item} />)}
 
-              <div style={{ position:"absolute", top:"50%", left:"50%", transform:"translate(-50%,-50%)", zIndex:2, width:"40%" }}>
+              <div className="hero-character-wrap">
                 <DevChar />
               </div>
             </div>

@@ -9,6 +9,7 @@ const LINKS = [
   { label: "Home",     href: "/"         },
   { label: "About",    href: "/#about"   },
   { label: "Skills",   href: "/#skills"  },
+  { label: "Experience", href: "/#experience" },
   { label: "Projects", href: "/projects" },
   { label: "Contact",  href: "/#contact" },
 ];
@@ -81,98 +82,14 @@ export default function Navbar() {
               </Link>
             </li>
           ))}
-          <li style={{ paddingTop: "0.875rem" }}>
-            <a href="/#contact" className="btn btn-primary" style={{ width: "100%", justifyContent: "center" }}
+          <li className="nb-mobile-cta-item">
+            <a href="/#contact" className="btn btn-primary nb-mobile-cta"
                onClick={() => setOpen(false)}>
               Hire Me
             </a>
           </li>
         </ul>
       </div>
-
-      <style>{`
-        .nb-header {
-          position: fixed; top: 0; left: 0; right: 0; z-index: 999;
-          border-bottom: 1px solid transparent;
-          transition: background 0.4s, border-color 0.4s, backdrop-filter 0.4s, box-shadow 0.4s;
-        }
-        .nb-scrolled {
-          background: var(--nav-bg-scrolled);
-          backdrop-filter: blur(22px);
-          -webkit-backdrop-filter: blur(22px);
-          border-bottom-color: var(--nav-border-scrolled);
-          box-shadow: var(--nav-shadow-scrolled);
-        }
-        .nb-inner {
-          display: flex; align-items: center;
-          justify-content: space-between;
-          height: 68px; gap: 1rem;
-        }
-        /* Logo */
-        .nb-logo {
-          display: flex; align-items: center; gap: 0.5rem;
-          text-decoration: none; flex-shrink: 0;
-        }
-        .nb-logo-icon {
-          width: 34px; height: 34px; border-radius: 9px;
-          background: linear-gradient(135deg, var(--clr-cyan), var(--clr-purple));
-          display: flex; align-items: center; justify-content: center;
-          color: #fff; flex-shrink: 0;
-          box-shadow: 0 2px 14px rgba(0,132,199,0.30);
-        }
-        .nb-logo-text {
-          font-size: 1.15rem; font-weight: 800;
-          letter-spacing: -0.02em; color: var(--clr-text);
-        }
-        .nb-logo-text span { color: var(--clr-cyan); }
-        /* Links */
-        .nb-links {
-          display: flex; align-items: center; gap: 2rem;
-          list-style: none; flex: 1; justify-content: center;
-        }
-        .nb-cta { display: inline-flex; }
-        /* Toggle */
-        .nb-toggle {
-          display: none; background: none;
-          border: 1.5px solid var(--clr-border);
-          border-radius: 8px; color: var(--clr-text);
-          padding: 0.3rem; line-height: 1;
-          transition: color 0.2s, border-color 0.2s, background 0.2s;
-        }
-        .nb-toggle:hover {
-          color: var(--clr-cyan); border-color: var(--clr-cyan);
-          background: var(--clr-cyan-dim);
-        }
-        /* Drawer */
-        .nb-drawer {
-          overflow: hidden; max-height: 0;
-          transition: max-height 0.35s cubic-bezier(0.4,0,0.2,1);
-          background: var(--nav-drawer-bg);
-          border-bottom: 1px solid transparent;
-        }
-        .nb-drawer--open {
-          max-height: 440px;
-          border-bottom-color: var(--clr-border);
-        }
-        .nb-drawer-list {
-          list-style: none;
-          padding: 0.75rem 1.5rem 1.5rem;
-          display: flex; flex-direction: column; gap: 0;
-        }
-        .nb-drawer-link {
-          display: block; padding: 0.75rem 0;
-          font-size: 1rem !important; font-weight: 600;
-          border-bottom: 1px solid var(--clr-faint);
-        }
-        @media (max-width: 768px) {
-          .nb-links { display: none; }
-          .nb-cta   { display: none; }
-          .nb-toggle { display: flex; align-items: center; justify-content: center; }
-        }
-        @media (min-width: 769px) {
-          .nb-drawer { display: none; }
-        }
-      `}</style>
     </header>
   );
 }

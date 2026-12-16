@@ -123,6 +123,50 @@ export const projects = [
   },
 ];
 
+export const experiences = [
+  {
+    role: "Backend Developer & Team Lead",
+    organization: "AT Soft Solutions",
+    period: "October 2026 - Present",
+    location: "Lahore, Pakistan",
+    type: "Experience",
+    description:
+      "Leading backend development and guiding the team to build reliable, scalable server-side applications and APIs.",
+    highlights: ["Backend Development", "Team Leadership", "APIs"],
+    website: "https://www.atsoftsolutions.com/",
+  },
+  {
+    role: "NestJS Developer",
+    organization: "HubexTech",
+    period: "July 2026 - September 2026",
+    location: "Lahore, Pakistan",
+    type: "Experience",
+    description:
+      "Developed scalable backend services and REST APIs using NestJS, TypeScript, and modern database technologies.",
+    highlights: ["NestJS", "TypeScript", "REST APIs"],
+  },
+  {
+    role: "MERN Stack Developer",
+    organization: "BiafoTech",
+    period: "April 2026 - July 2026",
+    location: "Lahore, Pakistan",
+    type: "Experience",
+    description:
+      "Built full-stack web applications using MongoDB, Express.js, React, and Node.js with responsive interfaces and RESTful APIs.",
+    highlights: ["MongoDB", "Express.js", "React", "Node.js"],
+  },
+  {
+    role: "Bachelor's Studies",
+    organization: "University of Lahore (UOL)",
+    period: "Current",
+    location: "Lahore, Pakistan",
+    type: "Education",
+    description:
+      "Studying computer science while developing practical software skills through real-world web applications and collaborative projects.",
+    highlights: ["Computer Science", "Software Development"],
+  },
+];
+
 export const orbitItems = [
   { icon: "⚛️",  label: "React",      size: 48, radius: 170, speed: 9,  delay: 0   },
   { icon: "▲",   label: "Next.js",    size: 46, radius: 215, speed: 13, delay: 1.5 },

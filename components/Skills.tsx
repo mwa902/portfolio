@@ -41,32 +41,32 @@ export default function Skills() {
       <div className="section-sep" />
       <div className="container">
 
-        <div ref={hRef} className="text-center" style={{ marginBottom:"3rem" }}>
+        <div ref={hRef} className="text-center skills-heading">
           <span className="eyebrow eyebrow--purple">What I Know</span>
           <h2 className="section-title gradient-text">Skills &amp; Tech Stack</h2>
           <p className="section-subtitle">Technologies I build with daily. Always learning something new.</p>
         </div>
 
-        <div ref={fRef} style={{ display:"flex", flexWrap:"wrap", justifyContent:"center", gap:"0.5rem", marginBottom:"2.25rem" }}>
+        <div ref={fRef} className="skills-filters">
           {CATS.map(c => (
             <button key={c} className={`filter-btn${active===c?" active":""}`} onClick={() => setActive(c)}>{c}</button>
           ))}
         </div>
 
-        <div ref={ref} className="skills-grid" style={{ marginBottom:"3.5rem" }}>
+        <div ref={ref} className="skills-grid skills-grid-spaced">
           {list.map((sk, i) => (
             <div key={sk.name} className="skill-card" style={{
               opacity: v ? 1 : 0, transform: v ? "translateY(0)" : "translateY(16px)",
               transition: `opacity 0.5s ease ${i*0.055}s, transform 0.5s ease ${i*0.055}s, border-color 0.2s, box-shadow 0.2s`,
             }}>
-              <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:"0.7rem" }}>
-                <div style={{ display:"flex", alignItems:"center", gap:"0.55rem" }}>
-                  <span style={{ fontSize:"1.25rem", lineHeight:1 }}>{sk.icon}</span>
-                  <span style={{ fontWeight:700, fontSize:"var(--tx-sm)", color:"var(--clr-text)" }}>{sk.name}</span>
+              <div className="skill-card-row">
+                <div className="skill-name-wrap">
+                  <span className="skill-icon">{sk.icon}</span>
+                  <span className="skill-name">{sk.name}</span>
                 </div>
-                <div style={{ display:"flex", alignItems:"center", gap:"0.4rem" }}>
-                  <span style={{ fontSize:"0.62rem", fontWeight:700, padding:"0.12rem 0.5rem", borderRadius:"var(--r-full)", background:"var(--clr-cyan-dim)", color:"var(--clr-cyan)", border:"1px solid var(--clr-cyan-border)" }}>{sk.category}</span>
-                  <span style={{ fontWeight:800, fontSize:"var(--tx-sm)", color:"var(--clr-cyan)" }}>{sk.level}%</span>
+                <div className="skill-meta">
+                  <span className="skill-category">{sk.category}</span>
+                  <span className="skill-level">{sk.level}%</span>
                 </div>
               </div>
               <div className="skill-track">
@@ -77,8 +77,8 @@ export default function Skills() {
         </div>
 
         <div ref={cRef} className="text-center">
-          <p style={{ color:"var(--clr-muted)", fontSize:"var(--tx-xs)", letterSpacing:"0.13em", textTransform:"uppercase", marginBottom:"1rem" }}>Also comfortable with</p>
-          <div style={{ display:"flex", flexWrap:"wrap", justifyContent:"center", gap:"0.45rem" }}>
+          <p className="skills-extras-label">Also comfortable with</p>
+          <div className="skills-extras">
             {EXTRAS.map(t => <span key={t} className="tech-tag">{t}</span>)}
           </div>
         </div>

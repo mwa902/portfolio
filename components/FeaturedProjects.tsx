@@ -37,16 +37,16 @@ export default function FeaturedProjects() {
 
   return (
     <section id="projects-preview" className="section bg-projects">
-      <div className="section-sep" style={{ background:"linear-gradient(90deg, transparent, rgba(236,72,153,0.22), transparent)" }} />
+      <div className="section-sep featured-section-sep" />
       <div className="container">
 
-        <div ref={hRef} className="text-center" style={{ marginBottom:"3.5rem" }}>
+        <div ref={hRef} className="text-center section-heading">
           <span className="eyebrow eyebrow--pink">What I&apos;ve Built</span>
           <h2 className="section-title gradient-text">Featured Projects</h2>
           <p className="section-subtitle">A selection of work I&apos;m proud of. Each one solved a real problem.</p>
         </div>
 
-        <div ref={gRef} className="projects-grid" style={{ marginBottom:"3rem" }}>
+        <div ref={gRef} className="projects-grid featured-projects-grid">
           {featured.map((p, i) => <ProjectCard key={p.id} project={p} index={i} visible={visible} />)}
         </div>
 

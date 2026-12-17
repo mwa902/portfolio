@@ -1,129 +1,128 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
+import { AlertCircle, CheckCircle, Github, Linkedin, Instagram, Mail, MapPin, Phone, Send } from "lucide-react";
+import Reveal from "./Reveal";
 import { personal } from "@/lib/data";
-import { Mail, Phone, MapPin, Github, Linkedin, Instagram, Send, CheckCircle, AlertCircle } from "lucide-react";
-
-function useReveal(delay = 0) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = ref.current; if (!el) return;
-    el.classList.add("reveal"); el.style.transitionDelay = `${delay}s`;
-    const io = new IntersectionObserver(
-      ([e]) => { if (e.isIntersecting) { el.classList.add("visible"); io.disconnect(); } }, { threshold:0.08 }
-    );
-    io.observe(el); return () => io.disconnect();
-  }, [delay]);
-  return ref;
-}
 
 type Status = "idle" | "sending" | "success" | "error";
+const EMPTY = { name: "", email: "", subject: "", message: "" };
+
+const INFO = [
+  { Icon: Mail, label: "Email", value: personal.email, href: `mailto:${personal.email}` },
+  { Icon: Phone, label: "Phone", value: personal.phone, href: `tel:${personal.phone}` },
+  { Icon: MapPin, label: "Location", value: personal.location, href: undefined },
+];
 
 const SOCIALS = [
-  { Icon: Github,   label:"GitHub",   href: personal.github,   hc:"#e2e8f0" },
-  { Icon: Linkedin, label:"LinkedIn", href: personal.linkedin, hc:"#0a66c2" },
-  { Icon: Instagram, label:"Instagram", href: personal.instagram, hc:"#e4405f" },
+  { Icon: Github, label: "GitHub", href: personal.github },
+  { Icon: Linkedin, label: "LinkedIn", href: personal.linkedin },
+  { Icon: Instagram, label: "Instagram", href: personal.instagram },
 ];
 
 export default function Contact() {
-  const lRef = useReveal(0);
-  const rRef = useReveal(0.12);
-  const [form, setForm] = useState({ name:"", email:"", subject:"", message:"" });
+  const [form, setForm] = useState(EMPTY);
   const [status, setStatus] = useState<Status>("idle");
 
-  const onChange = (e: React.ChangeEvent<HTMLInputElement|HTMLTextAreaElement>) =>
-    setForm({ ...form, [e.target.name]: e.target.value });
+  const onChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+    setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
+
+  const settle = (s: Status, ms: number) => setTimeout(() => setStatus("idle"), ms) && setStatus(s);
 
   const onSubmit = async (e: React.FormEvent) => {
-    e.preventDefault(); setStatus("sending");
+    e.preventDefault();
+    setStatus("sending");
     try {
-      const res = await fetch("/api/contact", { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify(form) });
-      if (res.ok) { setStatus("success"); setForm({ name:"", email:"", subject:"", message:"" }); setTimeout(() => setStatus("idle"), 5000); }
-      else { setStatus("error"); setTimeout(() => setStatus("idle"), 4000); }
-    } catch { setStatus("error"); setTimeout(() => setStatus("idle"), 4000); }
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      if (res.ok) {
+        setForm(EMPTY);
+        settle("success", 6000);
+      } else settle("error", 5000);
+    } catch {
+      settle("error", 5000);
+    }
   };
 
   return (
-    <section id="contact" className="section bg-contact">
-      <div className="section-sep" />
-      <div className="container">
+    <section id="contact" className="section section--alt">
+      <div className="container contact-grid">
+        <Reveal>
+          <span className="eyebrow">Contact</span>
+          <h2 className="contact-title">Get in touch</h2>
+          <p className="contact-copy">
+            Hiring for a backend or full-stack role, or have a project in mind? Send a message and I&apos;ll reply within 24 hours.
+          </p>
 
-        <div className="text-center section-heading">
-          <span className="eyebrow eyebrow--cyan">Let&apos;s Talk</span>
-          <h2 className="section-title gradient-text">Get In Touch</h2>
-          <p className="section-subtitle">Have a project in mind? My inbox is always open.</p>
-        </div>
-
-        <div className="contact-grid">
-          {/* Left */}
-          <div ref={lRef}>
-            <h3 className="contact-heading">
-              Let&apos;s build something <span className="gradient-text">amazing</span> together
-            </h3>
-            <p className="contact-copy">
-              Available for freelance projects and full-time roles. Whether you have a question, an idea, or just want to say hi — feel free to reach out.
-            </p>
-
-            <div className="contact-info-list">
-              {[
-                { Icon:Mail,   label:"Email",    value:personal.email,    href:`mailto:${personal.email}` },
-                { Icon:Phone,  label:"Phone",    value:personal.phone,    href:`tel:${personal.phone}`    },
-                { Icon:MapPin, label:"Location", value:personal.location, href:"#"                        },
-              ].map(({ Icon, label, value, href }) => (
-                <a key={label} href={href} className="contact-info-item">
-                  <div className="contact-icon"><Icon size={15} /></div>
-                  <div>
-                    <div className="contact-info-label">{label}</div>
-                    <div className="contact-info-value">{value}</div>
-                  </div>
-                </a>
-              ))}
-            </div>
-
-            <p className="contact-social-label">Follow me</p>
-            <div className="contact-socials">
-              {SOCIALS.map(({ Icon, label, href, hc }) => (
-                <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="social-btn"
-                  onMouseEnter={e => { const el = e.currentTarget as HTMLElement; el.style.color=hc; el.style.borderColor=hc+"55"; el.style.background=hc+"18"; el.style.transform="translateY(-3px)"; }}
-                  onMouseLeave={e => { const el = e.currentTarget as HTMLElement; el.style.color="var(--clr-muted)"; el.style.borderColor="var(--clr-border)"; el.style.background="var(--clr-faint)"; el.style.transform="translateY(0)"; }}>
-                  <Icon size={14} /> {label}
-                </a>
-              ))}
-            </div>
+          <div className="contact-list">
+            {INFO.map(({ Icon, label, value, href }) => {
+              const inner = (
+                <>
+                  <span className="contact-ico"><Icon size={18} /></span>
+                  <span>
+                    <span className="contact-label">{label}</span>
+                    <span className="contact-value">{value}</span>
+                  </span>
+                </>
+              );
+              return href ? (
+                <a key={label} href={href} className="contact-item">{inner}</a>
+              ) : (
+                <div key={label} className="contact-item">{inner}</div>
+              );
+            })}
           </div>
 
-          {/* Right — form */}
-          <div ref={rRef}>
-            <form onSubmit={onSubmit} className="card contact-form">
-              <div className="contact-form-row">
-                <div>
-                  <label className="form-label">Your Name</label>
-                  <input className="form-input" name="name" value={form.name} onChange={onChange} placeholder="Wahad Ahmed" required />
-                </div>
-                <div>
-                  <label className="form-label">Email Address</label>
-                  <input className="form-input" name="email" type="email" value={form.email} onChange={onChange} placeholder="ahmed.wahad49@gmail.com" required />
-                </div>
-              </div>
-              <div className="contact-form-field">
-                <label className="form-label">Subject</label>
-                <input className="form-input" name="subject" value={form.subject} onChange={onChange} placeholder="Project Collaboration" required />
-              </div>
-              <div className="contact-form-message">
-                <label className="form-label">Message</label>
-                <textarea className="form-input contact-textarea" name="message" value={form.message} onChange={onChange} placeholder="Tell me about your project or idea…" required rows={5} />
-              </div>
-              <button type="submit" disabled={status==="sending"||status==="success"} className="btn btn-primary contact-submit">
-                {status==="sending" ? <><div className="spinner" /> Sending…</>
-                : status==="success" ? <><CheckCircle size={16} /> Sent Successfully!</>
-                : status==="error"   ? <><AlertCircle size={16} /> Failed — Try Again</>
-                : <><Send size={16} /> Send Message</>}
-              </button>
-              {status==="success" && <div className="alert-success">🎉 Thanks! I&apos;ll reply within 24 hours.</div>}
-              {status==="error"   && <div className="alert-error">Something went wrong. Email me at <a href="mailto:ahmed.wahad49@gmail.com" className="contact-error-link">ahmed.wahad49@gmail.com</a></div>}
-            </form>
+          <div className="socials" style={{ marginTop: 0 }}>
+            {SOCIALS.map(({ Icon, label, href }) => (
+              <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="icon-btn" aria-label={label}>
+                <Icon size={17} />
+              </a>
+            ))}
           </div>
-        </div>
+        </Reveal>
+
+        <Reveal delay={0.1}>
+          <form onSubmit={onSubmit} className="card form">
+            <div className="form-row">
+              <div className="field">
+                <label htmlFor="c-name">Your name</label>
+                <input id="c-name" className="input" name="name" value={form.name} onChange={onChange} placeholder="Jane Doe" autoComplete="name" required />
+              </div>
+              <div className="field">
+                <label htmlFor="c-email">Email address</label>
+                <input id="c-email" className="input" name="email" type="email" value={form.email} onChange={onChange} placeholder="jane@company.com" autoComplete="email" required />
+              </div>
+            </div>
+            <div className="field">
+              <label htmlFor="c-subject">Subject</label>
+              <input id="c-subject" className="input" name="subject" value={form.subject} onChange={onChange} placeholder="Backend Developer opportunity" required />
+            </div>
+            <div className="field">
+              <label htmlFor="c-message">Message</label>
+              <textarea id="c-message" className="input" name="message" value={form.message} onChange={onChange} placeholder="Tell me about the role or project…" rows={5} required />
+            </div>
+
+            <button type="submit" className="btn btn-primary" disabled={status === "sending" || status === "success"}>
+              {status === "sending" ? <><span className="spinner" /> Sending…</>
+                : status === "success" ? <><CheckCircle size={17} /> Message sent</>
+                : status === "error" ? <><AlertCircle size={17} /> Failed — try again</>
+                : <><Send size={17} /> Send message</>}
+            </button>
+
+            <div aria-live="polite">
+              {status === "success" && <div className="alert alert--ok">Thanks! I&apos;ll get back to you within 24 hours.</div>}
+              {status === "error" && (
+                <div className="alert alert--err">
+                  Something went wrong. Email me directly at <a href={`mailto:${personal.email}`}>{personal.email}</a>.
+                </div>
+              )}
+            </div>
+          </form>
+        </Reveal>
       </div>
     </section>
   );

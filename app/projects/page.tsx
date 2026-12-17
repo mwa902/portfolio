@@ -1,147 +1,77 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { projects } from "@/lib/data";
+import { useMemo, useState } from "react";
+import Link from "next/link";
+import { Search } from "lucide-react";
 import ProjectCard from "@/components/ProjectCard";
 import Footer from "@/components/Footer";
-import { Search, SlidersHorizontal } from "lucide-react";
+import Reveal from "@/components/Reveal";
+import { projects } from "@/lib/data";
 
 const CATS = ["All", "Full Stack", "Frontend", "AI / Full Stack"];
 
 export default function ProjectsPage() {
-  const [active,  setActive]  = useState("All");
-  const [query,   setQuery]   = useState("");
-  const [visible, setVisible] = useState(false);
-  const headerRef = useRef<HTMLDivElement>(null);
-  const gridRef   = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState("All");
+  const [query, setQuery] = useState("");
 
-  useEffect(() => {
-    const t = setTimeout(() => setVisible(true), 80);
-    return () => clearTimeout(t);
-  }, []);
-
-  /* reveal header */
-  useEffect(() => {
-    const el = headerRef.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      ([e]) => { if (e.isIntersecting) { el.classList.add("visible"); io.disconnect(); } },
-      { threshold: 0.1 }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  const filtered = projects.filter((p) => {
-    const catOk = active === "All" || p.category === active;
-    const qLow  = query.toLowerCase();
-    const qOk   = !query ||
-      p.title.toLowerCase().includes(qLow) ||
-      p.tech.some((t) => t.toLowerCase().includes(qLow));
-    return catOk && qOk;
-  });
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return projects.filter((p) => {
+      const catOk = active === "All" || p.category === active;
+      const qOk = !q || p.title.toLowerCase().includes(q) || p.tech.some((t) => t.toLowerCase().includes(q));
+      return catOk && qOk;
+    });
+  }, [active, query]);
 
   return (
     <>
-      <section
-        className="bg-hero projects-page"
-      >
-        {/* Top gradient bar */}
-        <div className="projects-accent-bar" />
-
+      <section className="page-hero">
         <div className="container">
-          {/* Page header */}
-          <div
-            ref={headerRef}
-            className="reveal text-center projects-page-heading"
-          >
-            <span className="section-tag section-tag--cyan">MY WORK</span>
-            <h1 className="section-title gradient-text projects-page-title">
-              All Projects
-            </h1>
-            <p className="section-subtitle">
-              Every project here is a problem I solved and a skill I gained.
-              Built with passion from Lahore, Pakistan 🇵🇰
-            </p>
-          </div>
+          <Reveal className="section-head" >
+            <span className="eyebrow">Portfolio</span>
+            <h1 className="section-title">All projects</h1>
+            <p className="section-sub">Things I&apos;ve built across backend, full-stack and frontend.</p>
+          </Reveal>
+        </div>
+      </section>
 
-          {/* Controls */}
-          <div
-            className="projects-controls"
-            style={{
-              opacity: visible ? 1 : 0,
-              transform: visible ? "translateY(0)" : "translateY(16px)",
-              transition: "opacity 0.6s ease 0.2s, transform 0.6s ease 0.2s",
-            }}
-          >
-            {/* Search */}
-            <div className="projects-search">
-              <Search
-                size={15}
-                className="projects-search-icon"
-              />
-              <input
-                type="text"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search projects or tech…"
-                className="form-input projects-search-input"
-              />
+      <section className="section" style={{ paddingTop: 24 }}>
+        <div className="container">
+          <div className="controls">
+            <div className="search">
+              <Search size={16} />
+              <label htmlFor="q" className="sr-only">Search projects or technologies</label>
+              <input id="q" className="input" type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search projects or tech…" />
             </div>
-
-            {/* Category filter */}
-            <div className="projects-filter-row">
-              <SlidersHorizontal size={14} className="projects-filter-icon" />
+            <div className="filters" role="group" aria-label="Filter by category">
               {CATS.map((c) => (
-                <button
-                  key={c}
-                  className={`filter-btn${active === c ? " active" : ""}`}
-                  onClick={() => setActive(c)}
-                >
+                <button key={c} type="button" className="filter" aria-pressed={active === c} onClick={() => setActive(c)}>
                   {c}
                 </button>
               ))}
             </div>
           </div>
 
-          {/* Count */}
-          <p className="projects-count">
-            Showing{" "}
-            <span className="projects-count-number">{filtered.length}</span>
-            {" "}project{filtered.length !== 1 ? "s" : ""}
+          <p className="count" aria-live="polite">
+            Showing <b>{filtered.length}</b> project{filtered.length !== 1 ? "s" : ""}
           </p>
 
-          {/* Grid */}
-          <div ref={gridRef} className="projects-grid projects-page-grid">
-            {filtered.length > 0 ? (
-              filtered.map((p, i) => (
-                <ProjectCard key={p.id} project={p} index={i} visible={visible} />
-              ))
+          <div className="projects-grid">
+            {filtered.length ? (
+              filtered.map((p) => <ProjectCard key={p.id} project={p} />)
             ) : (
-              <div className="projects-empty">
-                <div className="projects-empty-icon">🔍</div>
-                <p className="projects-empty-title">
-                  No results for &ldquo;{query}&rdquo;
-                </p>
-                <p className="projects-empty-copy">
-                  Try a different keyword or category.
-                </p>
+              <div className="empty">
+                <Search size={28} />
+                <h3>No matches</h3>
+                <p>Try a different keyword or category.</p>
               </div>
             )}
           </div>
 
-          {/* Bottom CTA banner */}
-          <div className="projects-cta">
-            <h3 className="projects-cta-title">
-              Want to collaborate on a{" "}
-              <span className="gradient-text">project</span>?
-            </h3>
-            <p className="projects-cta-copy">
-              I&apos;m always open to discussing new opportunities and interesting ideas.
-            </p>
-            <a href="/#contact" className="btn btn-primary btn-lg">
-              Let&apos;s Talk
-            </a>
+          <div className="cta-band">
+            <h3>Have a role or project in mind?</h3>
+            <p>I&apos;m open to backend and full-stack opportunities.</p>
+            <Link href="/#contact" className="btn btn-primary">Let&apos;s talk</Link>
           </div>
         </div>
       </section>

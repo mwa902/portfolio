@@ -1,30 +1,84 @@
 export const personal = {
   name: "Wahad Ahmed",
-  role: "Full-Stack Web Developer",
+  initials: "WA",
+  role: "Backend & Full-Stack Developer",
+  headline: "Backend & Full-Stack Developer",
+  intro:
+    "Backend Developer & Team Lead at AT Soft Solutions, based in Lahore. I build REST APIs and web applications with Node.js, NestJS, TypeScript, React and Next.js.",
+  photo: "/portrait-clean.jpg",
+  company: "AT Soft Solutions",
   university: "University of Lahore (UOL), Lahore",
   location: "Lahore, Pakistan",
   email: "ahmed.wahad49@gmail.com",
   phone: "03320241610",
-  bio: "I'm a passionate full-stack web developer from Lahore, Pakistan, currently studying at the University of Lahore (UOL). I build fast, scalable, and production-ready web applications using React, Next.js, Node.js, and more. I love turning complex ideas into clean, maintainable code.",
+  bio: "I'm a backend-focused full-stack developer from Lahore, Pakistan. I currently lead backend development at AT Soft Solutions while completing my Computer Science degree at the University of Lahore. I like turning complex requirements into clear APIs, sensible data models and maintainable code, then shipping polished React and Next.js interfaces on top of them.",
   github: "https://github.com/mwa902",
   linkedin: "https://pk.linkedin.com/in/wahad-ahmed-916696294?trk=people-guest_people_search-card",
   instagram: "https://www.instagram.com/wwahaaaad",
 };
 
-export const skills = [
-  { name: "React.js",          level: 90, icon: "⚛️",  category: "Frontend" },
-  { name: "Next.js",           level: 88, icon: "▲",   category: "Frontend" },
-  { name: "JavaScript",        level: 92, icon: "🟡",  category: "Language" },
-  { name: "TypeScript",        level: 82, icon: "🔷",  category: "Language" },
-  { name: "Node.js / Express", level: 80, icon: "🟢",  category: "Backend"  },
-  { name: "Tailwind CSS",      level: 90, icon: "💨",  category: "Frontend" },
-  { name: "MongoDB",           level: 75, icon: "🍃",  category: "Database" },
-  { name: "PostgreSQL",        level: 68, icon: "🐘",  category: "Database" },
-  { name: "Git / GitHub",      level: 88, icon: "🐙",  category: "Tools"    },
-  { name: "Docker",            level: 58, icon: "🐳",  category: "DevOps"   },
+export const services = [
+  {
+    icon: "server",
+    title: "Backend & APIs",
+    text: "Scalable REST APIs, authentication, validation and background logic with NestJS, Express and TypeScript.",
+  },
+  {
+    icon: "layers",
+    title: "Full-Stack Web Apps",
+    text: "End-to-end products with Next.js and React, from database schema to responsive, accessible UI.",
+  },
+  {
+    icon: "users",
+    title: "Team Leadership",
+    text: "Guiding developers, reviewing code and keeping delivery predictable as a backend team lead.",
+  },
+];
+
+export const skillGroups = [
+  {
+    title: "Backend",
+    icon: "server",
+    blurb: "APIs, auth and business logic",
+    primary: true,
+    items: ["Node.js", "NestJS", "Express.js", "TypeScript", "REST APIs", "GraphQL", "Prisma", "Zod"],
+  },
+  {
+    title: "Databases",
+    icon: "database",
+    blurb: "Modelling and querying data",
+    primary: true,
+    items: ["PostgreSQL", "MongoDB", "SQL", "Supabase"],
+  },
+  {
+    title: "Frontend",
+    icon: "layout",
+    blurb: "Fast, accessible interfaces",
+    primary: false,
+    items: ["React.js", "Next.js", "JavaScript", "Tailwind CSS", "Zustand", "React Query", "Shadcn/ui"],
+  },
+  {
+    title: "DevOps & Tooling",
+    icon: "wrench",
+    blurb: "Shipping and testing with confidence",
+    primary: false,
+    items: ["Docker", "Git / GitHub", "CI/CD", "Linux", "Vercel", "AWS S3", "Jest", "Vitest"],
+  },
 ];
 
 export const projects = [
+  {
+    id: 9,
+    title: "PlayDex — Sports Event Operations Platform",
+    description:
+      "A platform for managing sports venues, events and bookings. Includes venue discovery by sport and location, a booking pipeline, role-based access for super admins and admins, and a live operations dashboard.",
+    tech: ["Next.js", "Google Maps", "Role-Based Access", "Vercel"],
+    github: "https://github.com/mwa902",
+    live: "https://playdex-official.vercel.app/",
+    featured: true,
+    category: "Full Stack",
+    color: "#3b82f6",
+  },
   {
     id: 1,
     title: "Drive Vitals — Marketing Site",
@@ -33,7 +87,7 @@ export const projects = [
     tech: ["Next.js", "Tailwind CSS", "TypeScript", "Vercel"],
     github: "https://github.com/wahad-ahmed",
     live: "https://drive-vitals-marketing-site-72fb.vercel.app/",
-    featured: true,
+    featured: false,
     category: "Frontend",
     color: "#00e5ff",
   },
@@ -41,11 +95,11 @@ export const projects = [
     id: 2,
     title: "Full-Stack E-Commerce",
     description:
-      "A production-ready e-commerce platform with product listings, cart management, Stripe payments, admin dashboard, and real-time inventory tracking. — Coming soon.",
+      "A production-ready e-commerce platform with product listings, cart management, Stripe payments, admin dashboard, and real-time inventory tracking.",
     tech: ["Next.js", "TypeScript", "MongoDB", "Stripe", "Tailwind CSS"],
     github: "https://github.com/wahad-ahmed",
     live: "#",
-    featured: true,
+    featured: false,
     category: "Full Stack",
     color: "#7c3aed",
   },
@@ -53,11 +107,11 @@ export const projects = [
     id: 3,
     title: "Real-time Chat App",
     description:
-      "End-to-end encrypted real-time chat application with rooms, direct messages, file sharing, emoji reactions, and online presence indicators. — Coming soon.",
+      "End-to-end encrypted real-time chat application with rooms, direct messages, file sharing, emoji reactions, and online presence indicators.",
     tech: ["Next.js", "Socket.io", "Redis", "MongoDB", "JWT Auth"],
     github: "https://github.com/wahad-ahmed",
     live: "#",
-    featured: true,
+    featured: false,
     category: "Full Stack",
     color: "#10b981",
   },
@@ -65,7 +119,7 @@ export const projects = [
     id: 4,
     title: "Project Management Tool",
     description:
-      "A drag-and-drop project management app with real-time collaboration, task assignment, progress tracking, and team chat inspired by Trello. — Coming soon.",
+      "A drag-and-drop project management app with real-time collaboration, task assignment, progress tracking, and team chat inspired by Trello.",
     tech: ["React", "Node.js", "Socket.io", "PostgreSQL", "Redux"],
     github: "https://github.com/wahad-ahmed",
     live: "#",
@@ -77,7 +131,7 @@ export const projects = [
     id: 5,
     title: "Developer Blog CMS",
     description:
-      "A headless CMS-powered developer blog with MDX support, syntax highlighting, SEO optimisation, and a custom admin panel. — Coming soon.",
+      "A headless CMS-powered developer blog with MDX support, syntax highlighting, SEO optimisation, and a custom admin panel.",
     tech: ["Next.js", "MDX", "Prisma", "SQLite", "Tailwind CSS"],
     github: "https://github.com/wahad-ahmed",
     live: "#",
@@ -89,7 +143,7 @@ export const projects = [
     id: 6,
     title: "AI Resume Builder",
     description:
-      "An AI-powered resume builder that generates tailored resumes using GPT-4, supports multiple templates, PDF export, and ATS scoring. — Coming soon.",
+      "An AI-powered resume builder that generates tailored resumes using GPT-4, supports multiple templates, PDF export, and ATS scoring.",
     tech: ["Next.js", "OpenAI API", "PDFKit", "Tailwind CSS", "Prisma"],
     github: "https://github.com/wahad-ahmed",
     live: "#",
@@ -165,15 +219,4 @@ export const experiences = [
       "Studying computer science while developing practical software skills through real-world web applications and collaborative projects.",
     highlights: ["Computer Science", "Software Development"],
   },
-];
-
-export const orbitItems = [
-  { icon: "⚛️",  label: "React",      size: 48, radius: 170, speed: 9,  delay: 0   },
-  { icon: "▲",   label: "Next.js",    size: 46, radius: 215, speed: 13, delay: 1.5 },
-  { icon: "🟡",  label: "JS",         size: 44, radius: 245, speed: 11, delay: 3   },
-  { icon: "🔷",  label: "TypeScript", size: 44, radius: 185, speed: 15, delay: 0.5 },
-  { icon: "🟢",  label: "Node.js",    size: 46, radius: 260, speed: 10, delay: 2   },
-  { icon: "💨",  label: "Tailwind",   size: 42, radius: 225, speed: 12, delay: 4   },
-  { icon: "🐙",  label: "GitHub",     size: 44, radius: 200, speed: 14, delay: 1   },
-  { icon: "🍃",  label: "MongoDB",    size: 42, radius: 250, speed: 8,  delay: 3.5 },
 ];

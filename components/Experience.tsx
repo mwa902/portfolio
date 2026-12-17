@@ -1,121 +1,55 @@
-"use client";
-
-import { useEffect, useRef } from "react";
 import { Briefcase, CalendarDays, ExternalLink, GraduationCap, MapPin } from "lucide-react";
+import Reveal from "./Reveal";
 import { experiences } from "@/lib/data";
 
-function useReveal(delay = 0) {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const element = ref.current;
-    if (!element) return;
-
-    element.classList.add("reveal");
-    element.style.transitionDelay = `${delay}s`;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          element.classList.add("visible");
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.1 }
-    );
-
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, [delay]);
-
-  return ref;
-}
-
 export default function Experience() {
-  const headingRef = useReveal(0);
-
   return (
-    <section id="experience" className="section bg-experience">
-      <div className="section-sep" />
+    <section id="experience" className="section">
       <div className="container">
-        <div ref={headingRef} className="text-center section-heading">
-          <span className="eyebrow eyebrow--cyan">My Journey</span>
-          <h2 className="section-title gradient-text">Experience &amp; Education</h2>
-          <p className="section-subtitle">
-            Where I&apos;ve been building, learning, and growing as a developer.
-          </p>
-        </div>
+        <Reveal className="section-head">
+          <span className="eyebrow">Career</span>
+          <h2 className="section-title">Experience</h2>
+          <p className="section-sub">Professional experience and education.</p>
+        </Reveal>
 
-        <div className="experience-list">
-          {experiences.map((experience, index) => {
-            const Icon = experience.type === "Education" ? GraduationCap : Briefcase;
-
+        <ol className="timeline">
+          {experiences.map((exp, i) => {
+            const Icon = exp.type === "Education" ? GraduationCap : Briefcase;
+            const current = i === 0;
+            const website = "website" in exp ? exp.website : undefined;
             return (
-              <ExperienceItem
-                key={`${experience.role}-${experience.organization}`}
-                experience={experience}
-                Icon={Icon}
-                index={index}
-              />
+              <li key={`${exp.role}-${exp.organization}`} className={`tl-item${current ? " tl-item--current" : ""}`}>
+                <span className="tl-dot" aria-hidden="true"><Icon size={14} /></span>
+                <Reveal delay={0.06 * i}>
+                  <article className="card tl-card">
+                    <div className="tl-top">
+                      <div>
+                        <span className="tl-type">{current ? "Current role" : exp.type}</span>
+                        <h3 className="tl-role">{exp.role}</h3>
+                        {website ? (
+                          <a className="tl-org" href={website} target="_blank" rel="noopener noreferrer">
+                            {exp.organization} <ExternalLink size={13} />
+                          </a>
+                        ) : (
+                          <span className="tl-org">{exp.organization}</span>
+                        )}
+                      </div>
+                      <div className="tl-meta">
+                        <span><CalendarDays size={14} /> {exp.period}</span>
+                        <span><MapPin size={14} /> {exp.location}</span>
+                      </div>
+                    </div>
+                    <p className="tl-desc">{exp.description}</p>
+                    <ul className="chips">
+                      {exp.highlights.map((h) => <li key={h} className="tag">{h}</li>)}
+                    </ul>
+                  </article>
+                </Reveal>
+              </li>
             );
           })}
-        </div>
+        </ol>
       </div>
     </section>
-  );
-}
-
-function ExperienceItem({
-  experience,
-  Icon,
-  index,
-}: {
-  experience: (typeof experiences)[number];
-  Icon: typeof Briefcase;
-  index: number;
-}) {
-  const itemRef = useReveal(index * 0.08);
-
-  return (
-    <article ref={itemRef} className="experience-item">
-      <div className="experience-marker" aria-hidden="true">
-        <Icon size={18} strokeWidth={2.2} />
-      </div>
-
-      <div className="experience-card">
-        <div className="experience-main">
-          <div>
-            <span className="experience-type">{experience.type}</span>
-            <h3 className="experience-role">{experience.role}</h3>
-            {"website" in experience && experience.website ? (
-              <a
-                className="experience-org experience-org-link"
-                href={experience.website}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {experience.organization}
-                <ExternalLink size={13} />
-              </a>
-            ) : (
-              <p className="experience-org">{experience.organization}</p>
-            )}
-          </div>
-
-          <div className="experience-meta">
-            <span><CalendarDays size={14} /> {experience.period}</span>
-            <span><MapPin size={14} /> {experience.location}</span>
-          </div>
-        </div>
-
-        <p className="experience-description">{experience.description}</p>
-
-        <div className="experience-highlights">
-          {experience.highlights.map((highlight) => (
-            <span key={highlight} className="tech-tag">{highlight}</span>
-          ))}
-        </div>
-      </div>
-    </article>
   );
 }

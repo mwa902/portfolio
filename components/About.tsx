@@ -1,100 +1,64 @@
-"use client";
+import Link from "next/link";
+import { GraduationCap, MapPin, Server, Layers, Users, Mail, Download } from "lucide-react";
+import Avatar from "./Avatar";
+import Reveal from "./Reveal";
+import { personal, services } from "@/lib/data";
 
-import { useEffect, useRef } from "react";
-import { personal } from "@/lib/data";
-import { MapPin, GraduationCap, CalendarDays, Briefcase } from "lucide-react";
-
-function useReveal(cls = "reveal", delay = 0) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = ref.current; if (!el) return;
-    el.classList.add(cls);
-    el.style.transitionDelay = `${delay}s`;
-    const io = new IntersectionObserver(
-      ([e]) => { if (e.isIntersecting) { el.classList.add("visible"); io.disconnect(); } },
-      { threshold: 0.1 }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [cls, delay]);
-  return ref;
-}
-
-const STATS = [
-  { value:"2+",  label:"Years Coding"    },
-  { value:"20+", label:"Projects Built"  },
-  { value:"10+", label:"Technologies"    },
-  { value:"∞",   label:"Cups of Chai ☕" },
-];
+const ICONS = { server: Server, layers: Layers, users: Users } as const;
 
 export default function About() {
-  const l = useReveal("reveal-l", 0);
-  const r = useReveal("reveal-r", 0.12);
-
   return (
-    <section id="about" className="section bg-about">
-      <div className="section-sep" />
+    <section id="about" className="section">
       <div className="container">
-
-        <div className="text-center section-heading">
-          <span className="eyebrow eyebrow--cyan">Who I Am</span>
-          <h2 className="section-title gradient-text">About Me</h2>
-          <p className="section-subtitle">Developer, student, chai enthusiast.</p>
-        </div>
+        <Reveal className="section-head">
+          <span className="eyebrow">Introduction</span>
+          <h2 className="section-title">About me</h2>
+        </Reveal>
 
         <div className="about-grid">
-          {/* Profile card */}
-          <div ref={l}>
-            <div className="about-card">
-              <div className="about-avatar-area">
-                <div className="about-avatar-wrap anim-pulse-ring">
-                  <div className="about-avatar-inner">👨‍💻</div>
-                </div>
-              </div>
-              <h3 className="about-name">{personal.name}</h3>
-              <p className="about-role">{personal.role}</p>
-
-              {[
-                { Icon: MapPin,        text: personal.location       },
-                { Icon: GraduationCap, text: personal.university     },
-                { Icon: Briefcase,     text: "Open to opportunities" },
-                { Icon: CalendarDays,  text: "2+ Years Experience"   },
-              ].map(({ Icon, text }, i) => (
-                <div key={i} className="about-info-row">
-                  <span className="icon"><Icon size={14} /></span>
-                  <span className="about-info-text">{text}</span>
-                </div>
-              ))}
-
-              {/* decorative glow */}
-              <div className="about-card-glow" />
+          <Reveal className="about-photo">
+            <div className="hv-frame">
+              <Avatar sizes="(max-width: 960px) 380px, 380px" />
             </div>
-          </div>
+            <div className="card about-meta">
+              <div className="meta-row"><MapPin size={17} />{personal.location}</div>
+              <div className="meta-row"><GraduationCap size={17} />BS Computer Science · {personal.university.split(",")[0]}</div>
+              <div className="meta-row"><Mail size={17} />{personal.email}</div>
+            </div>
+          </Reveal>
 
-          {/* Bio + stats */}
-          <div ref={r} className="about-bio-column">
-            <p className="about-bio about-bio-first">
-              {personal.bio}
-            </p>
-            <p className="about-bio about-bio-second">
-              When I&apos;m not coding you&apos;ll find me exploring new dev trends, contributing to open source,
-              sipping chai with a good tutorial, or talking football. Great code tells a story — I love crafting that story.
-            </p>
+          <div>
+            <Reveal delay={0.05}>
+              <p className="about-bio">{personal.bio}</p>
+              <p className="about-bio">
+                Day to day that means <strong>owning backend architecture</strong>, mentoring teammates and
+                reviewing code, and making sure what we ship is fast, secure and easy to extend.
+              </p>
+            </Reveal>
 
-            <div className="stats-grid">
-              {STATS.map(({ value, label }) => (
-                <div key={label} className="stat-card">
-                  <div className="stat-value">{value}</div>
-                  <div className="stat-label">{label}</div>
-                </div>
-              ))}
+            <div className="services">
+              {services.map((s, i) => {
+                const Icon = ICONS[s.icon as keyof typeof ICONS];
+                return (
+                  <Reveal key={s.title} delay={0.08 * (i + 1)}>
+                    <div className="card service">
+                      <span className="service-ico"><Icon size={21} /></span>
+                      <div>
+                        <h3>{s.title}</h3>
+                        <p>{s.text}</p>
+                      </div>
+                    </div>
+                  </Reveal>
+                );
+              })}
             </div>
 
-            <div className="about-actions">
-              <a href="/#contact" className="btn btn-primary">Get in Touch</a>
-              <a href="/resume.pdf" download="Wahad-Ahmed-Resume.pdf" className="btn btn-outline">Download Resume</a>
-              <a href={personal.github} target="_blank" rel="noopener noreferrer" className="btn btn-outline">GitHub Profile</a>
-            </div>
+            <Reveal className="about-actions" delay={0.3}>
+              <Link href="/#contact" className="btn btn-primary">Get in touch</Link>
+              <a href="/resume.pdf" download="Wahad-Ahmed-Resume.pdf" className="btn btn-ghost">
+                <Download size={17} /> Download resume
+              </a>
+            </Reveal>
           </div>
         </div>
       </div>

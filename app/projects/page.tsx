@@ -77,6 +77,7 @@ export default function ProjectsPage() {
       </section>
 
       <Footer />
+      
     </>
   );
 }

@@ -5,7 +5,7 @@ export async function POST(req: NextRequest) {
   try {
     const { name, email, subject, message } = await req.json();
 
-    // Basic validation
+  // no validation
     if (!name || !email || !subject || !message) {
       return NextResponse.json(
         { error: "All fields are required." },
